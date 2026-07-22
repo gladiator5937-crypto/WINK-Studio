@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WINK Studio | Premium Denim Wear</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+    body {
+      background: #f5f3f0;
+      color: #1e1e1e;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* HEADER */
+    header {
+      background: #0b0b0b;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 6%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+    nav a {
+      color: #ddd;
+      text-decoration: none;
+      margin-left: 28px;
+      font-weight: 400;
+      transition: 0.2s;
+    }
+    nav a:hover {
+      color: white;
+    }
+
+    /* CART BUTTON (top right) */
+    .cart-toggle {
+      background: #222;
+      color: white;
+      border: none;
+      border-radius: 40px;
+      padding: 10px 22px;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s;
+      margin-left: 20px;
+    }
+    .cart-toggle:hover {
+      background: #3a3a3a;
+    }
+    .cart-toggle .badge {
+      background: #e1306c;
+      border-radius: 30px;
+      padding: 2px 12px;
+      font-size: 14px;
+    }
+
+    /* HERO */
+    .hero {
+      height: 85vh;
+      background: url('https://frenchcrown.in/cdn/shop/collections/MEN_S_BLACK_JEANS.png?crop=center&height=1200&v=1775131646&width=1200') center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-content {
+      text-align: center;
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      padding: 40px 50px;
+      border-radius: 24px;
+      backdrop-filter: blur(2px);
+    }
+    .hero h1 {
+      font-size: 54px;
+      letter-spacing: 1px;
+    }
+    .hero p {
+      margin: 18px 0;
+      font-size: 20px;
+    }
+    .btn {
+      display: inline-block;
+      background: white;
+      color: #111;
+      text-decoration: none;
+      padding: 14px 40px;
+      border-radius: 40px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .btn:hover {
+      background: #e0e0e0;
+      transform: scale(1.02);
+    }
+
+    /* SECTION */
+    .section {
+      padding: 70px 6%;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 38px;
+      margin-bottom: 40px;
+      letter-spacing: 0.5px;
+    }
+
+    /* CARDS */
+    .products {
+      display: flex;
+      justify-content: center;
+      gap: 45px;
+      flex-wrap: wrap;
+    }
+    .card {
+      width: 340px;
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.12);
+    }
+    .card img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+    }
+    .card-content {
+      padding: 22px;
+      text-align: center;
+    }
+
+    /* ABOUT */
+    .about {
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+      line-height: 1.8;
+      font-size: 18px;
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 30px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+    }
+
+    /* CONTACT */
+    .contact {
+      text-align: center;
+    }
+    .whatsapp-btn {
+      display: inline-block;
+      margin-top: 16px;
+      background: #25D366;
+      color: white;
+      text-decoration: none;
+      padding: 14px 40px;
+      border-radius: 40px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .whatsapp-btn:hover {
+      background: #1da851;
+    }
+    .instagram-btn {
+      display: inline-block;
+      margin-top: 12px;
+      background: #E1306C;
+      color: white;
+      text-decoration: none;
+      padding: 14px 40px;
+      border-radius: 40px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .instagram-btn:hover {
+      background: #c02156;
+    }
+
+    /* MODAL */
+    .modal {
+      display: none;
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(10, 10, 10, 0.85);
+      z-index: 9999;
+      overflow: auto;
+      backdrop-filter: blur(3px);
+    }
+    .modal-content {
+      width: 94%;
+      max-width: 1300px;
+      margin: 40px auto;
+    }
+    .close {
+      color: white;
+      font-size: 44px;
+      float: right;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .close:hover {
+      color: #bbb;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 28px;
+      margin-top: 30px;
+    }
+    .product {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      transition: 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .product:hover {
+      transform: scale(1.01);
+    }
+    .product img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+    }
+    .product-info {
+      padding: 14px 12px 18px;
+      text-align: center;
+    }
+    .product-info h3 {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+    .product-info p {
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    /* size + qty row (in product card) */
+    .size-qty-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 10px 0 12px;
+    }
+    .size-qty-row select {
+      padding: 6px 12px;
+      border-radius: 30px;
+      border: 1px solid #ccc;
+      background: white;
+      font-size: 14px;
+    }
+    .size-qty-row input {
+      width: 60px;
+      padding: 6px 4px;
+      border-radius: 30px;
+      border: 1px solid #ccc;
+      text-align: center;
+      font-size: 14px;
+    }
+    .product-info .add-cart-btn {
+      background: #111;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.2s;
+    }
+    .product-info .add-cart-btn:hover {
+      background: #2d2d2d;
+    }
+
+    /* CART PANEL */
+    .cart-panel {
+      position: fixed;
+      right: -380px;
+      top: 0;
+      width: 360px;
+      height: 100vh;
+      background: white;
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.2);
+      padding: 24px 20px;
+      overflow-y: auto;
+      z-index: 10001;
+      transition: 0.35s ease;
+      border-left: 1px solid #eaeaea;
+    }
+    .cart-panel.open {
+      right: 0;
+    }
+    .cart-panel h3 {
+      font-size: 24px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cart-panel .close-cart {
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: #888;
+    }
+    .cart-item {
+      display: flex;
+      flex-direction: column;
+      padding: 12px 0;
+      border-bottom: 1px solid #f0f0f0;
+      gap: 6px;
+    }
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cart-item-info {
+      flex: 1;
+    }
+    .cart-item-info strong {
+      display: block;
+      font-size: 15px;
+    }
+    .cart-item-info small {
+      color: #666;
+      font-size: 13px;
+    }
+    .cart-item-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .cart-item-bottom {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-left: 4px;
+    }
+    .cart-item-bottom label {
+      font-size: 13px;
+      color: #555;
+    }
+    .cart-item-bottom input {
+      width: 50px;
+      padding: 4px 6px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      text-align: center;
+      font-size: 14px;
+    }
+    .remove-item {
+      background: #e74c3c;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 4px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .empty-cart {
+      text-align: center;
+      color: #888;
+      padding: 30px 0;
+    }
+
+    /* Checkout buttons row */
+    .checkout-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .checkout-row .checkout-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 14px;
+      border: none;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .checkout-whatsapp {
+      background: #25D366;
+      color: white;
+    }
+    .checkout-whatsapp:hover {
+      background: #1da851;
+    }
+    .checkout-instagram {
+      background: #E1306C;
+      color: white;
+    }
+    .checkout-instagram:hover {
+      background: #c02156;
+    }
+
+    /* COUPON */
+    .coupon-area {
+      margin: 12px 0;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .coupon-area input {
+      padding: 10px 16px;
+      border-radius: 40px;
+      border: 1px solid #ccc;
+      flex: 1;
+      min-width: 120px;
+    }
+    .coupon-area button {
+      background: #0b0b0b;
+      color: white;
+      border: none;
+      border-radius: 40px;
+      padding: 10px 22px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* price breakdown */
+    .price-breakdown {
+      background: #f8f8f8;
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .price-breakdown .original {
+      color: #888;
+      text-decoration: line-through;
+      margin-right: 8px;
+    }
+    .price-breakdown .discounted {
+      color: #2e7d32;
+      font-weight: 700;
+    }
+
+    /* ADDRESS MODAL */
+    .address-modal {
+      display: none;
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 10002;
+      justify-content: center;
+      align-items: center;
+      backdrop-filter: blur(3px);
+    }
+    .address-modal-content {
+      background: white;
+      padding: 40px;
+      border-radius: 30px;
+      max-width: 500px;
+      width: 92%;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      scroll-behavior: smooth;
+    }
+    .address-modal-content h2 {
+      margin-bottom: 20px;
+      font-size: 26px;
+    }
+    .address-modal-content label {
+      display: block;
+      margin: 12px 0 4px;
+      font-weight: 600;
+    }
+    .address-modal-content input,
+    .address-modal-content textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+    .address-modal-content textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .btn-group button {
+      flex: 1;
+      padding: 14px;
+      border: none;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .address-submit {
+      background: #25D366;
+      color: white;
+    }
+    .address-cancel {
+      background: #eee;
+      color: #333;
+    }
+    .address-submit:hover {
+      background: #1da851;
+    }
+    .address-cancel:hover {
+      background: #ddd;
+    }
+
+    /* Platform selection in address modal */
+    .platform-select {
+      margin: 16px 0 8px;
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .platform-select label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 8px 16px;
+      border-radius: 30px;
+      border: 2px solid #ddd;
+      transition: 0.2s;
+    }
+    .platform-select label:hover {
+      border-color: #aaa;
+    }
+    .platform-select input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #25D366;
+      cursor: pointer;
+    }
+    .platform-select input[type="radio"]:checked + span {
+      font-weight: 700;
+    }
+    .platform-select .whatsapp-option input[type="radio"]:checked ~ span {
+      color: #25D366;
+    }
+    .platform-select .instagram-option input[type="radio"]:checked ~ span {
+      color: #E1306C;
+    }
+    .platform-select .whatsapp-option {
+      border-color: #ddd;
+    }
+    .platform-select .whatsapp-option:has(input:checked) {
+      border-color: #25D366;
+      background: #f0faf5;
+    }
+    .platform-select .instagram-option:has(input:checked) {
+      border-color: #E1306C;
+      background: #fdf0f4;
+    }
+
+    footer {
+      background: #0b0b0b;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    /* overlay for cart */
+    .cart-overlay {
+      display: none;
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.3);
+      z-index: 10000;
+    }
+    .cart-overlay.active {
+      display: block;
+    }
+
+    @media (max-width: 700px) {
+      .cart-panel {
+        width: 300px;
+        right: -320px;
+      }
+      .hero h1 {
+        font-size: 36px;
+      }
+      .checkout-row .checkout-btn {
+        font-size: 13px;
+        padding: 12px;
+        min-width: 100px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER with cart toggle -->
+  <header>
+    <div class="logo">WINK STUDIO</div>
+    <div style="display:flex; align-items:center;">
+      <nav>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="cart-toggle" id="cartToggle">
+        🛒 <span class="badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Premium Denim Wear</h1>
+      <p>Modern Fashion For Men & Kids</p>
+      <a href="#products" class="btn">Shop Collection</a>
+    </div>
+  </section>
+
+  <!-- PRODUCTS SECTION -->
+  <section class="section" id="products">
+    <h2 class="section-title">Our Collection</h2>
+    <div class="products">
+      <div class="card" onclick="openMens()">
+        <img src="https://i.ibb.co/dJGzGdBx/Chat-GPT-Image-May-29-2026-05-34-41-PM.png" alt="Men's denim" />
+        <div class="card-content"><h3>Men's Denim</h3><p>Click To View Collection</p></div>
+      </div>
+      <div class="card" onclick="openKids()">
+        <img src="https://i.ibb.co/VWnpPqyk/2f1b8790-3c3e-44f3-80f7-0c072d055d8b.png" alt="Kids denim" />
+        <div class="card-content"><h3>Kid's Denim</h3><p>Click To View Collection</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <h2 class="section-title">About WINK Studio</h2>
+    <div class="about">WINK Studio is a premium denim brand focused on delivering high-quality fashion for men and kids. We combine comfort, durability, and modern design to create everyday essentials you'll love.</div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <h2 class="section-title">Contact Us</h2>
+    <a class="whatsapp-btn" href="https://wa.me/923129100189">Order On WhatsApp</a><br />
+    <a class="instagram-btn" href="https://www.instagram.com/winkstudio.official">Follow On Instagram</a>
+  </section>
+
+  <footer>© 2026 WINK Studio. All Rights Reserved.</footer>
+
+  <!-- MEN MODAL -->
+  <div id="mensModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeMens()">&times;</span>
+      <h1 style="color:white; margin-bottom:10px;">Men's Collection</h1>
+      <div class="gallery" id="mensGallery"></div>
+    </div>
+  </div>
+
+  <!-- KIDS MODAL -->
+  <div id="kidsModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeKids()">&times;</span>
+      <h1 style="color:white; margin-bottom:10px;">Kids Collection</h1>
+      <div class="gallery" id="kidsGallery"></div>
+    </div>
+  </div>
+
+  <!-- CART OVERLAY -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <!-- CART PANEL -->
+  <div class="cart-panel" id="cartPanel">
+    <h3>
+      🛒 Cart
+      <button class="close-cart" id="closeCartBtn">&times;</button>
+    </h3>
+    <div id="cartItems"></div>
+    <!-- price breakdown -->
+    <div class="price-breakdown" id="priceBreakdown">
+      <span class="original" id="originalPriceDisplay">PKR 0</span>
+      <span class="discounted" id="discountedPriceDisplay">PKR 0</span>
+    </div>
+    <div class="coupon-area">
+      <input type="text" id="couponInput" placeholder="Coupon code" />
+      <button id="applyCouponBtn">Apply</button>
+    </div>
+    <div id="discountDisplay" style="font-size:14px; color:#2e7d32; margin:6px 0;"></div>
+    
+    <!-- Checkout Buttons Row -->
+    <div class="checkout-row">
+      <button class="checkout-btn checkout-whatsapp" id="checkoutWhatsAppBtn">
+        💬 WhatsApp
+      </button>
+      <button class="checkout-btn checkout-instagram" id="checkoutInstagramBtn">
+        📸 Instagram
+      </button>
+    </div>
+  </div>
+
+  <!-- ADDRESS MODAL -->
+  <div class="address-modal" id="addressModal">
+    <div class="address-modal-content" id="addressModalContent">
+      <h2>📍 Shipping Address</h2>
+      <p style="color:#666; margin-bottom:12px;">Please enter your complete delivery address</p>
+      
+      <!-- Platform Selection -->
+      <div class="platform-select">
+        <label class="whatsapp-option">
+          <input type="radio" name="platform" value="whatsapp" checked />
+          <span>💬 WhatsApp</span>
+        </label>
+        <label class="instagram-option">
+          <input type="radio" name="platform" value="instagram" />
+          <span>📸 Instagram</span>
+        </label>
+      </div>
+      
+      <label for="fullName">Full Name</label>
+      <input type="text" id="fullName" placeholder="Enter your full name" />
+      <label for="phoneNumber">Phone Number</label>
+      <input type="text" id="phoneNumber" placeholder="Enter your phone number" />
+      <label for="addressLine1">Address Line 1</label>
+      <input type="text" id="addressLine1" placeholder="Street, house number, building" />
+      <label for="addressLine2">Address Line 2 (Optional)</label>
+      <input type="text" id="addressLine2" placeholder="Apartment, floor, landmark" />
+      <label for="city">City</label>
+      <input type="text" id="city" placeholder="Enter your city" />
+      <label for="state">State / Province</label>
+      <input type="text" id="state" placeholder="Enter your state" />
+      <label for="postalCode">Postal Code</label>
+      <input type="text" id="postalCode" placeholder="Enter postal code" />
+      <label for="deliveryInstructions">Delivery Instructions (Optional)</label>
+      <textarea id="deliveryInstructions" placeholder="Any special instructions for delivery"></textarea>
+      <div class="btn-group">
+        <button class="address-cancel" onclick="closeAddressModal()">Cancel</button>
+        <button class="address-submit" id="addressSubmitBtn">Place Order</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // ========== CENTRALIZED PRODUCT DATA WITH PRICES & ARTICLE NUMBERS ==========
+    // ============================================================
+
+    // MEN'S PRODUCT DATA (centralized: name, img, price, articleNumber)
+    // You can change prices and article numbers here easily
+    const mensProductsData = [
+      { name: 'Blue Denim Jeans', img: 'https://i.ibb.co/dJGzGdBx/Chat-GPT-Image-May-29-2026-05-34-41-PM.png', price: 2550, articleNumber: '009' },
+     
+    ];
+
+    // KIDS PRODUCT DATA (centralized: name, img, price, articleNumber)
+    // You can change prices and article numbers here easily
+    const kidsProductsData = [
+      { name: 'Plain Black Stretchable Denim Pants', img: 'https://i.ibb.co/VWnpPqyk/2f1b8790-3c3e-44f3-80f7-0c072d055d8b.png', price: 1550, articleNumber: '001' },
+      { name: 'Plain Black Denim Shorts', img: 'https://i.ibb.co/67tJCBkk/Chat-GPT-Image-May-24-2026-01-47-38-PM.png', price: 1450, articleNumber: '002' },
+      { name: 'Girls Denim Embroidered Pants', img: 'https://i.ibb.co/ZpMj75R0/876b7cbc-78c2-486c-bbd6-16de23ca5fab.png', price: 1550, articleNumber: '003' },
+      { name: 'Plain Blue Denim Pants', img: 'https://i.ibb.co/G4rgPLP6/f133fc00-3165-4502-bf95-08de38de8cef.png', price: 1550, articleNumber: '004' },
+      { name: 'Girls Plain Blue Denim Pants', img: 'https://i.ibb.co/p6n6bSK7/Chat-GPT-Image-May-24-2026-02-11-59-PM.png', price: 1550, articleNumber: '005' },
+      { name: 'Boys Blue Cargo Shorts', img: 'https://i.ibb.co/JFr3Qbpv/Chat-GPT-Image-May-24-2026-01-59-34-PM.png', price: 1450, articleNumber: '006' },
+      { name: 'Girls Grey Embroidered Pants', img: 'https://i.ibb.co/WNSsGPmT/Chat-GPT-Image-May-24-2026-02-09-06-PM.png', price: 1550, articleNumber: '007' },
+      { name: 'Boys Grey Cargo Shorts', img: 'https://i.ibb.co/fdyF6VJG/a217be69-97a1-4eb6-8832-3caa7c9c28ff.png', price: 1450, articleNumber: '008' }
+    ];
+
+    // ============================================================
+    // ========== COMPATIBILITY ARRAYS (for existing code references) ==========
+    // ============================================================
+    // These maintain backward compatibility with the original code
+    const mensProducts = mensProductsData.map(p => ({ name: p.name, img: p.img }));
+    const kidsProducts = kidsProductsData.map(p => ({ name: p.name, img: p.img }));
+
+    // ============================================================
+    // ========== HELPER: GET FULL PRODUCT DATA BY NAME & CATEGORY ==========
+    // ============================================================
+    function getProductData(category, name) {
+      if (category === 'mens') {
+        return mensProductsData.find(p => p.name === name);
+      } else {
+        return kidsProductsData.find(p => p.name === name);
+      }
+    }
+
+    // ---------- RENDER GALLERIES ----------
+    function renderGallery(containerId, products, category) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      products.forEach((p, idx) => {
+        const div = document.createElement('div');
+        div.className = 'product';
+        // Get the full product data for this item
+        const fullProduct = getProductData(category, p.name);
+        const basePrice = fullProduct ? fullProduct.price : (category === 'mens' ? 1500 : 1200);
+        const articleNumber = fullProduct ? fullProduct.articleNumber : '000';
+        div.innerHTML = `
+          <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x500/cccccc/666666?text=Image+Not+Found'">
+          <div class="product-info">
+            <h3>${p.name}</h3>
+            <p>PKR ${basePrice}</p>
+            <div class="size-qty-row">
+              <select class="size-select" data-cat="${category}" data-idx="${idx}">
+                ${category === 'mens' ? 
+                  Array.from({length:11}, (_,i) => 28+i).map(s => `<option value="${s}">${s}</option>`).join('') :
+                  Array.from({length:12}, (_,i) => i+1).map(s => `<option value="${s}">${s} yr</option>`).join('')
+                }
+              </select>
+              <input type="number" class="qty-input" value="1" min="1" max="10" data-cat="${category}" data-idx="${idx}" />
+            </div>
+            <button class="add-cart-btn" data-category="${category}" data-name="${p.name}" data-price="${basePrice}" data-article="${articleNumber}" data-idx="${idx}">Add to Cart</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+    renderGallery('mensGallery', mensProducts, 'mens');
+    renderGallery('kidsGallery', kidsProducts, 'kids');
+
+    // ---------- CART STATE ----------
+    let cart = [];
+    let appliedDiscount = 0;
+    let couponCode = '';
+    let selectedPlatform = 'whatsapp'; // 'whatsapp' or 'instagram'
+
+    // ---------- PRICE HELPERS ----------
+    function getBaseTotal() {
+      return cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+    }
+    function getDiscountedTotal() {
+      return getBaseTotal() * (1 - appliedDiscount);
+    }
+
+    // ---------- UI UPDATES ----------
+    function updateCartUI() {
+      const container = document.getElementById('cartItems');
+      const badge = document.getElementById('cartBadge');
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      badge.textContent = totalQty;
+
+      const baseTotal = getBaseTotal();
+      const discTotal = getDiscountedTotal();
+      document.getElementById('originalPriceDisplay').textContent = `PKR ${baseTotal}`;
+      document.getElementById('discountedPriceDisplay').textContent = `PKR ${discTotal}`;
+
+      if (cart.length === 0) {
+        container.innerHTML = '<div class="empty-cart">🛍️ Cart is empty</div>';
+        document.getElementById('discountDisplay').innerHTML = '';
+        return;
+      }
+
+      let html = '';
+      cart.forEach((item, index) => {
+        html += `
+          <div class="cart-item">
+            <div class="cart-item-top">
+              <div class="cart-item-info">
+                <strong>${item.name}</strong>
+                <small>${item.category === 'mens' ? 'Men' : 'Kids'} · Size: ${item.size}</small>
+                <div style="font-size:13px; color:#333;">PKR ${item.price * item.qty}</div>
+              </div>
+              <div class="cart-item-actions">
+                <button class="remove-item" data-index="${index}">✕</button>
+              </div>
+            </div>
+            <div class="cart-item-bottom">
+              <label for="qty-${index}">Qty:</label>
+              <input type="number" class="cart-qty-input" id="qty-${index}" value="${item.qty}" min="1" max="10" data-index="${index}" />
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+
+      // Remove item
+      document.querySelectorAll('.remove-item').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const idx = parseInt(this.dataset.index);
+          cart.splice(idx, 1);
+          updateCartUI();
+        });
+      });
+
+      // Quantity change in cart
+      document.querySelectorAll('.cart-qty-input').forEach(input => {
+        input.addEventListener('change', function() {
+          const idx = parseInt(this.dataset.index);
+          let newQty = parseInt(this.value) || 1;
+          if (newQty < 1) newQty = 1;
+          if (newQty > 10) newQty = 10;
+          this.value = newQty;
+          cart[idx].qty = newQty;
+          updateCartUI();
+        });
+      });
+
+      if (appliedDiscount > 0) {
+        document.getElementById('discountDisplay').innerHTML = `🎉 ${Math.round(appliedDiscount*100)}% off (${couponCode})`;
+      } else {
+        document.getElementById('discountDisplay').innerHTML = '';
+      }
+    }
+
+    // ---------- ADD TO CART ----------
+    document.addEventListener('click', function(e) {
+      if (e.target.classList.contains('add-cart-btn')) {
+        const btn = e.target;
+        const category = btn.dataset.category;
+        const name = btn.dataset.name;
+        const price = parseInt(btn.dataset.price);
+        const articleNumber = btn.dataset.article;
+        const idx = btn.dataset.idx;
+        const productDiv = btn.closest('.product');
+        const sizeSelect = productDiv.querySelector('.size-select');
+        const qtyInput = productDiv.querySelector('.qty-input');
+        const size = sizeSelect ? sizeSelect.value : 'M';
+        const qty = qtyInput ? parseInt(qtyInput.value) || 1 : 1;
+
+        const existing = cart.find(item => item.name === name && item.size === size && item.category === category);
+        if (existing) {
+          existing.qty += qty;
+        } else {
+          cart.push({ name, category, size, qty, price, articleNumber });
+        }
+        updateCartUI();
+        btn.textContent = '✓ Added';
+        setTimeout(() => btn.textContent = 'Add to Cart', 800);
+        openCartPanel();
+      }
+    });
+
+    // ---------- CART PANEL TOGGLE ----------
+    function openCartPanel() {
+      document.getElementById('cartPanel').classList.add('open');
+      document.getElementById('cartOverlay').classList.add('active');
+    }
+    function closeCartPanel() {
+      document.getElementById('cartPanel').classList.remove('open');
+      document.getElementById('cartOverlay').classList.remove('active');
+    }
+    document.getElementById('cartToggle').addEventListener('click', openCartPanel);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCartPanel);
+    document.getElementById('cartOverlay').addEventListener('click', closeCartPanel);
+
+    // ---------- COUPONS ----------
+    const coupons = {
+      'WINK2025': 0.05,
+      'STUDIOVIP': 0.10,
+      'DENIMLOVE': 0.15,
+      'PREMIUM20': 0.20
+    };
+
+    document.getElementById('applyCouponBtn').addEventListener('click', function() {
+      const code = document.getElementById('couponInput').value.trim();
+      if (coupons[code] !== undefined) {
+        appliedDiscount = coupons[code];
+        couponCode = code;
+        updateCartUI();
+        document.getElementById('couponInput').value = '';
+      } else {
+        alert('❌ Invalid coupon. Try: WINK2025, STUDIOVIP, DENIMLOVE, PREMIUM20');
+      }
+    });
+
+    // ---------- ADDRESS MODAL ----------
+    function openAddressModal(platform) {
+      selectedPlatform = platform || 'whatsapp';
+      // Set the radio button
+      document.querySelectorAll('input[name="platform"]').forEach(radio => {
+        radio.checked = radio.value === selectedPlatform;
+      });
+      document.getElementById('addressModal').style.display = 'flex';
+      document.getElementById('addressModalContent').scrollTop = 0;
+    }
+    function closeAddressModal() {
+      document.getElementById('addressModal').style.display = 'none';
+    }
+    document.getElementById('addressModal').addEventListener('click', function(e) {
+      if (e.target === this) closeAddressModal();
+    });
+
+    // Platform selection change
+    document.querySelectorAll('input[name="platform"]').forEach(radio => {
+      radio.addEventListener('change', function() {
+        if (this.checked) {
+          selectedPlatform = this.value;
+        }
+      });
+    });
+
+    // ---------- SUBMIT ADDRESS & CHECKOUT ----------
+    function submitAddressAndCheckout() {
+      const fullName = document.getElementById('fullName').value.trim();
+      const phoneNumber = document.getElementById('phoneNumber').value.trim();
+      const addressLine1 = document.getElementById('addressLine1').value.trim();
+      const addressLine2 = document.getElementById('addressLine2').value.trim();
+      const city = document.getElementById('city').value.trim();
+      const state = document.getElementById('state').value.trim();
+      const postalCode = document.getElementById('postalCode').value.trim();
+      const deliveryInstructions = document.getElementById('deliveryInstructions').value.trim();
+
+      if (!fullName) { alert('❌ Please enter your full name'); return; }
+      if (!phoneNumber) { alert('❌ Please enter your phone number'); return; }
+      if (!addressLine1) { alert('❌ Please enter your address'); return; }
+      if (!city) { alert('❌ Please enter your city'); return; }
+      if (!state) { alert('❌ Please enter your state/province'); return; }
+      if (!postalCode) { alert('❌ Please enter your postal code'); return; }
+
+      let address = `${addressLine1}`;
+      if (addressLine2) address += `, ${addressLine2}`;
+      address += `, ${city}, ${state} - ${postalCode}`;
+
+      const baseTotal = getBaseTotal();
+      const discTotal = getDiscountedTotal();
+      let itemList = cart.map((item, i) =>
+        `${i+1}. ${item.name} (${item.category === 'mens' ? 'Men' : 'Kids'}) - Size: ${item.size} × ${item.qty} = PKR ${item.price * item.qty} [Article# ${item.articleNumber}]`
+      ).join('\n');
+
+      let discountMsg = appliedDiscount > 0 ?
+        `\n🎯 Coupon: ${couponCode} (${Math.round(appliedDiscount*100)}% off)\n💰 Subtotal: PKR ${baseTotal}\n💰 Final Total: PKR ${discTotal}` :
+        `\n💰 Total: PKR ${baseTotal}`;
+
+      let message = `🛒 *ORDER DETAILS*\n━━━━━━━━━━━━━━━━\n${itemList}\n${discountMsg}\n\n━━━━━━━━━━━━━━━━\n📍 *SHIPPING ADDRESS*\n━━━━━━━━━━━━━━━━\n👤 Name: ${fullName}\n📞 Phone: ${phoneNumber}\n🏠 Address: ${address}`;
+      if (deliveryInstructions) {
+        message += `\n📝 Instructions: ${deliveryInstructions}`;
+      }
+
+      closeAddressModal();
+
+      // Get selected platform
+      const platform = document.querySelector('input[name="platform"]:checked').value;
+
+      if (platform === 'whatsapp') {
+        // Redirect to WhatsApp
+        const encoded = encodeURIComponent(message);
+        const phone = '923129100189';
+        window.open(`https://wa.me/${phone}?text=${encoded}`, '_blank');
+      } else {
+        // Redirect to Instagram DM
+        const encodedMessage = encodeURIComponent(message);
+        // Instagram DM link (opens Instagram app or web)
+        window.open(`https://www.instagram.com/direct/inbox/?text=${encodedMessage}`, '_blank');
+        // Also open the profile
+        setTimeout(() => {
+          window.open('https://www.instagram.com/winkstudio.official', '_blank');
+        }, 500);
+      }
+
+      cart = [];
+      appliedDiscount = 0;
+      couponCode = '';
+      updateCartUI();
+      closeCartPanel();
+    }
+
+    // WhatsApp Checkout Button
+    document.getElementById('checkoutWhatsAppBtn').addEventListener('click', function() {
+      if (cart.length === 0) { alert('Cart is empty!'); return; }
+      openAddressModal('whatsapp');
+    });
+
+    // Instagram Checkout Button
+    document.getElementById('checkoutInstagramBtn').addEventListener('click', function() {
+      if (cart.length === 0) { alert('Cart is empty!'); return; }
+      openAddressModal('instagram');
+    });
+
+    document.getElementById('addressSubmitBtn').addEventListener('click', submitAddressAndCheckout);
+    document.addEventListener('keydown', function(e) {
+      const modal = document.getElementById('addressModal');
+      if (modal.style.display === 'flex' && e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        submitAddressAndCheckout();
+      }
+    });
+
+    // ---------- MODAL CONTROLS ----------
+    function openMens() { document.getElementById('mensModal').style.display = 'block'; }
+    function closeMens() { document.getElementById('mensModal').style.display = 'none'; }
+    function openKids() { document.getElementById('kidsModal').style.display = 'block'; }
+    function closeKids() { document.getElementById('kidsModal').style.display = 'none'; }
+    window.onclick = function(e) {
+      if (e.target === document.getElementById('mensModal')) closeMens();
+      if (e.target === document.getElementById('kidsModal')) closeKids();
+    };
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMens();
+        closeKids();
+        closeAddressModal(); } });
+
+    updateCartUI();
+    console.log('✅ WINK Studio · Coupons: WINK2025 (5%), STUDIOVIP (10%), DENIMLOVE (15%), PREMIUM20 (20%) · WhatsApp: 923129100189 · Instagram: @winkstudio.official');
+  </script>
+
+</body>
+</html>
